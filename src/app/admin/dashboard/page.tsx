@@ -1,9 +1,10 @@
 'use client'
 
 import { useEffect, useState } from 'react';
-import { getRegistrations, deleteRegistration, updateRegistrationStatus, logoutAdmin } from '@/app/actions/admin';
-import { Search, LogOut, Check, X, RefreshCw, Trash2, Edit2, MoreVertical } from 'lucide-react';
+import { getRegistrations, deleteRegistration, updateRegistration, createRegistration, logoutAdmin } from '@/app/actions/admin';
+import { Search, LogOut, Check, X, RefreshCw, Trash2, Edit2, MoreVertical, Plus } from 'lucide-react';
 import { useRouter } from 'next/navigation';
+import RegistrationModal from '@/components/admin/RegistrationModal';
 
 export default function AdminDashboard() {
     const router = useRouter();
@@ -11,7 +12,9 @@ export default function AdminDashboard() {
     const [loading, setLoading] = useState(true);
     const [search, setSearch] = useState('');
     const [page, setPage] = useState(1);
-    const itemsPerPage = 8; // Good for standard screens
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [selectedStudent, setSelectedStudent] = useState<any>(null);
+    const itemsPerPage = 8;
 
     useEffect(() => {
         loadData();
@@ -22,16 +25,36 @@ export default function AdminDashboard() {
         const res = await getRegistrations();
         if (res.data) {
             setData(res.data);
-        } else {
-            // Handle error or unauthorized
         }
         setLoading(false);
     }
 
-    async function handleDelete(id: string) {
-        if (!confirm('Are you sure you want to delete this record?')) return;
+    // handlers
+    const handleAdd = () => {
+        setSelectedStudent(null);
+        setIsModalOpen(true);
+    };
+
+    const handleEdit = (student: any) => {
+        setSelectedStudent(student);
+        setIsModalOpen(true);
+    };
+
+    const handleSave = async (formData: any) => {
+        if (selectedStudent) {
+            await updateRegistration(selectedStudent.id, formData);
+        } else {
+            await createRegistration(formData);
+        }
+        loadData();
+        return Promise.resolve();
+    };
+
+    const handleDelete = async (id: string) => {
+        if (!confirm('Are you sure? This cannot be undone.')) return;
         await deleteRegistration(id);
-        loadData(); // Refresh
+        setIsModalOpen(false);
+        loadData();
     }
 
     // Filter
@@ -52,6 +75,14 @@ export default function AdminDashboard() {
 
     return (
         <div className="min-h-screen bg-black text-white">
+            <RegistrationModal
+                isOpen={isModalOpen}
+                onClose={() => setIsModalOpen(false)}
+                student={selectedStudent}
+                onSave={handleSave}
+                onDelete={handleDelete}
+            />
+
             {/* Header */}
             <header className="border-b border-white/10 bg-zinc-900/50 backdrop-blur-md sticky top-0 z-10">
                 <div className="container mx-auto px-4 py-4 flex justify-between items-center">
@@ -59,9 +90,15 @@ export default function AdminDashboard() {
                         <div className="bg-primary/20 p-2 rounded-lg text-primary font-bold">Admin</div>
                         <h1 className="text-lg font-semibold hidden md:block">Skillup Dashboard</h1>
                     </div>
-                    <button onClick={handleLogout} className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors">
-                        <LogOut className="w-4 h-4" /> Log Out
-                    </button>
+
+                    <div className="flex items-center gap-4">
+                        <button onClick={handleAdd} className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary/90 rounded-lg text-sm font-bold transition-colors">
+                            <Plus className="w-4 h-4" /> Add Student
+                        </button>
+                        <button onClick={handleLogout} className="flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors">
+                            <LogOut className="w-4 h-4" /> Log Out
+                        </button>
+                    </div>
                 </div>
             </header>
 
@@ -105,15 +142,19 @@ export default function AdminDashboard() {
                             </thead>
                             <tbody className="divide-y divide-white/5">
                                 {currentData.length > 0 ? currentData.map((item) => (
-                                    <tr key={item.id} className="hover:bg-white/[0.02] transition-colors">
+                                    <tr
+                                        key={item.id}
+                                        className="hover:bg-white/[0.02] transition-colors cursor-pointer group"
+                                        onClick={() => handleEdit(item)}
+                                    >
                                         <td className="px-6 py-4">
-                                            <div className="font-semibold text-white text-base">{item.fullName}</div>
+                                            <div className="font-semibold text-white text-base group-hover:text-primary transition-colors">{item.fullName}</div>
                                             <div className="text-xs opacity-70">{item.gender} • {item.ageRange}</div>
                                         </td>
                                         <td className="px-6 py-4">
                                             <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${item.program === 'ai-web' ? 'bg-blue-500/10 text-blue-400 border-blue-500/20' :
-                                                    item.program === 'wordpress' ? 'bg-purple-500/10 text-purple-400 border-purple-500/20' :
-                                                        'bg-pink-500/10 text-pink-400 border-pink-500/20'
+                                                item.program === 'wordpress' ? 'bg-purple-500/10 text-purple-400 border-purple-500/20' :
+                                                    'bg-pink-500/10 text-pink-400 border-pink-500/20'
                                                 }`}>
                                                 {item.program}
                                             </span>
@@ -126,10 +167,10 @@ export default function AdminDashboard() {
                                         <td className="px-6 py-4 whitespace-nowrap">
                                             {new Date(item.createdAt).toLocaleDateString()}
                                         </td>
-                                        <td className="px-6 py-4 text-right">
+                                        <td className="px-6 py-4 text-right" onClick={(e) => e.stopPropagation()}>
                                             <button
                                                 onClick={() => handleDelete(item.id)}
-                                                className="p-2 text-red-400 hover:bg-red-400/10 rounded-lg transition-colors"
+                                                className="p-2 text-red-400 hover:bg-red-400/10 rounded-lg transition-colors opacity-0 group-hover:opacity-100"
                                                 title="Delete"
                                             >
                                                 <Trash2 className="w-4 h-4" />
@@ -140,6 +181,12 @@ export default function AdminDashboard() {
                                     <tr>
                                         <td colSpan={5} className="px-6 py-12 text-center text-gray-500">
                                             No registrations found.
+                                            <div className="mt-2 text-xs">
+                                                (Also check if "npm run dev" shows "Found X documents" in terminal)
+                                            </div>
+                                            <div className="mt-4">
+                                                <button onClick={handleAdd} className="text-primary hover:underline">Add one manually?</button>
+                                            </div>
                                         </td>
                                     </tr>
                                 )}
