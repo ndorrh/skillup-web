@@ -69,8 +69,20 @@ export default function RegistrationModal({ isOpen, onClose, student, onSave, on
                             <Input label="Email" name="email" type="email" value={formData.email || ''} onChange={handleChange} />
                             <Input label="Phone" name="phone" value={formData.phone || ''} onChange={handleChange} />
                             <Input label="City" name="city" value={formData.city || ''} onChange={handleChange} />
-                            <Select label="Gender" name="gender" value={formData.gender || ''} onChange={handleChange} options={['Male', 'Female', 'Other']} />
-                            <Select label="Age Range" name="ageRange" value={formData.ageRange || ''} onChange={handleChange} options={['18-24', '25-34', '35-44', '45+']} />
+                            <Select label="Gender" name="gender" value={formData.gender || ''} onChange={handleChange}
+                                options={[
+                                    { label: 'Male', value: 'male' },
+                                    { label: 'Female', value: 'female' }
+                                ]}
+                            />
+                            <Select label="Age Range" name="ageRange" value={formData.ageRange || ''} onChange={handleChange}
+                                options={[
+                                    { label: '15-18', value: '15-18' },
+                                    { label: '19-25', value: '19-25' },
+                                    { label: '26-35', value: '26-35' },
+                                    { label: '36+', value: '36+' }
+                                ]}
+                            />
                         </div>
                     </div>
 
@@ -78,10 +90,33 @@ export default function RegistrationModal({ isOpen, onClose, student, onSave, on
                     <div className="space-y-4 pt-4 border-t border-white/5">
                         <h3 className="text-accent-purple font-semibold text-sm uppercase tracking-wider">Course Details</h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <Select label="Program" name="program" value={formData.program || ''} onChange={handleChange} options={['ai-web', 'wordpress', 'design']} />
-                            <Select label="Schedule" name="schedule" value={formData.schedule || ''} onChange={handleChange} options={['Morning (10am - 12pm)', 'Evening (6pm - 8pm)', 'Weekend']} />
-                            <Select label="Skill Level" name="skillLevel" value={formData.skillLevel || ''} onChange={handleChange} options={['Beginner', 'Intermediate', 'Advanced']} />
-                            <Select label="Payment Method" name="paymentMethod" value={formData.paymentMethod || ''} onChange={handleChange} options={['Mobile Money', 'Bank Transfer', 'Cash']} />
+                            <Select label="Program" name="program" value={formData.program || ''} onChange={handleChange}
+                                options={[
+                                    { label: 'AI Web Builder', value: 'ai-web' },
+                                    { label: 'WordPress Launch', value: 'wordpress' },
+                                    { label: 'Brand Design', value: 'design' }
+                                ]}
+                            />
+                            <Select label="Schedule" name="schedule" value={formData.schedule || ''} onChange={handleChange}
+                                options={[
+                                    { label: 'Weekday Evenings', value: 'weekday' },
+                                    { label: 'Weekends', value: 'weekend' },
+                                    { label: 'Flexible', value: 'flexible' }
+                                ]}
+                            />
+                            <Select label="Skill Level" name="skillLevel" value={formData.skillLevel || ''} onChange={handleChange}
+                                options={[
+                                    { label: 'Beginner', value: 'beginner' },
+                                    { label: 'Intermediate', value: 'intermediate' }
+                                ]}
+                            />
+                            <Select label="Payment Method" name="paymentMethod" value={formData.paymentMethod || ''} onChange={handleChange}
+                                options={[
+                                    { label: 'Mobile Money', value: 'mobile_money' },
+                                    { label: 'Bank Transfer', value: 'bank_transfer' },
+                                    { label: 'Other', value: 'other' }
+                                ]}
+                            />
                         </div>
                     </div>
 
@@ -89,8 +124,28 @@ export default function RegistrationModal({ isOpen, onClose, student, onSave, on
                     <div className="space-y-4 pt-4 border-t border-white/5">
                         <h3 className="text-accent-blue font-semibold text-sm uppercase tracking-wider">Requirements</h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <Select label="Has Laptop?" name="laptop" value={formData.laptop || ''} onChange={handleChange} options={['Yes', 'No']} />
-                            <Select label="Has Internet?" name="internet" value={formData.internet || ''} onChange={handleChange} options={['Yes', 'No']} />
+                            <Select label="Has Laptop?" name="laptop" value={formData.laptop || ''} onChange={handleChange}
+                                options={[
+                                    { label: 'Yes', value: 'yes' },
+                                    { label: 'No', value: 'no' }
+                                ]}
+                            />
+                            <Select label="Has Internet?" name="internet" value={formData.internet || ''} onChange={handleChange}
+                                options={[
+                                    { label: 'Good', value: 'good' },
+                                    { label: 'Average', value: 'average' },
+                                    { label: 'Limited', value: 'limited' }
+                                ]}
+                            />
+                        </div>
+                        <div className="space-y-2">
+                            <label className="text-sm text-gray-400">Goals (comma separated)</label>
+                            <input
+                                name="goal"
+                                value={typeof formData.goal === 'string' ? formData.goal : (formData.goal || []).join(', ')}
+                                onChange={(e) => setFormData({ ...formData, goal: e.target.value.split(',').map((s: string) => s.trim()) })}
+                                className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary transition-colors"
+                            />
                         </div>
                         <div className="space-y-2">
                             <label className="text-sm text-gray-400">Project Idea</label>
@@ -160,8 +215,8 @@ function Select({ label, options, ...props }: any) {
                 className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary transition-colors appearance-none"
             >
                 <option value="">Select...</option>
-                {options.map((opt: string) => (
-                    <option key={opt} value={opt}>{opt}</option>
+                {options.map((opt: any) => (
+                    <option key={opt.value} value={opt.value}>{opt.label}</option>
                 ))}
             </select>
         </div>
