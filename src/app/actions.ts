@@ -1,6 +1,7 @@
 'use server'
 
-import { db } from '@/lib/firebaseAdmin';
+import { db } from '@/lib/firebase';
+import { collection, addDoc } from 'firebase/firestore';
 import { redirect } from 'next/navigation';
 
 export type ActionState = {
@@ -34,13 +35,7 @@ export async function submitRegistration(prevState: ActionState, formData: FormD
     }
 
     try {
-        if (db) {
-            await db.collection('registrations').add(rawData);
-        } else {
-            console.log('Mock DB Save:', rawData);
-            // Simulate delay
-            await new Promise(r => setTimeout(r, 1000));
-        }
+        await addDoc(collection(db, 'registrations'), rawData);
     } catch (e) {
         console.error(e);
         return { error: 'Failed to submit registration. Please try again.' };

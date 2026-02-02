@@ -3,10 +3,12 @@
 import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Download } from 'lucide-react';
 import { motion } from 'framer-motion';
+import ParticlesBackground from './ParticlesBackground';
 
 export default function Hero() {
     return (
-        <section className="relative min-h-[90vh] flex items-center justify-center pt-20 overflow-hidden bg-background">
+        <section className="relative min-h-[90vh] flex items-center justify-center pt-20 overflow-hidden bg-background isolate">
+            <ParticlesBackground />
             {/* Background Glow */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/20 blur-[100px] rounded-full -z-10 animate-pulse-slow" />
 
@@ -41,7 +43,7 @@ export default function Hero() {
                     transition={{ duration: 0.5, delay: 0.2 }}
                     className="text-xl md:text-2xl text-gray-400 mb-12 max-w-3xl mx-auto leading-relaxed"
                 >
-                    No prior experience needed. Learn with <span className="text-white font-semibold">AI prompt engineering</span>, <span className="text-white font-semibold">WordPress</span>, or <span className="text-white font-semibold">Graphic Design</span>—then graduate with a working project you can show clients.
+                    No prior experience needed. Learn with <span className="text-white font-semibold">AI prompt engineering</span>, <span className="text-white font-semibold">WordPress</span>, or <span className="text-white font-semibold">Graphic Design</span> then graduate with a working project you can show clients.
                 </motion.p>
 
                 <motion.div
