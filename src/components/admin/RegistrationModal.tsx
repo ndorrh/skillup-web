@@ -64,12 +64,14 @@ export default function RegistrationModal({ isOpen, onClose, student, onSave, on
 
                     {/* Personal Info */}
                     <div className="space-y-4">
-                        <h3 className="text-primary font-semibold text-sm uppercase tracking-wider">Personal Information</h3>
+                        <h3 className="text-primary font-semibold text-sm uppercase tracking-wider flex items-center gap-2">
+                            <User className="w-4 h-4" /> Personal Information
+                        </h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            <Input label="Full Name" name="fullName" value={formData.fullName || ''} onChange={handleChange} />
-                            <Input label="Email" name="email" type="email" value={formData.email || ''} onChange={handleChange} />
-                            <Input label="Phone" name="phone" value={formData.phone || ''} onChange={handleChange} />
-                            <Input label="City" name="city" value={formData.city || ''} onChange={handleChange} />
+                            <Input label="Full Name" name="fullName" value={formData.fullName || ''} onChange={handleChange} icon={<User className="w-4 h-4" />} />
+                            <Input label="Email" name="email" type="email" value={formData.email || ''} onChange={handleChange} icon={<Mail className="w-4 h-4" />} />
+                            <Input label="Phone" name="phone" value={formData.phone || ''} onChange={handleChange} icon={<Phone className="w-4 h-4" />} />
+                            <Input label="City" name="city" value={formData.city || ''} onChange={handleChange} icon={<MapPin className="w-4 h-4" />} />
                             <Select label="Gender" name="gender" value={formData.gender || ''} onChange={handleChange}
                                 options={[
                                     { label: 'Male', value: 'male' },
@@ -89,9 +91,12 @@ export default function RegistrationModal({ isOpen, onClose, student, onSave, on
 
                     {/* Course Info */}
                     <div className="space-y-4 pt-4 border-t border-white/5">
-                        <h3 className="text-accent-purple font-semibold text-sm uppercase tracking-wider">Course Details</h3>
+                        <h3 className="text-accent-purple font-semibold text-sm uppercase tracking-wider flex items-center gap-2">
+                            <Laptop className="w-4 h-4" /> Course Details
+                        </h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <Select label="Program" name="program" value={formData.program || ''} onChange={handleChange}
+                                icon={<Layers className="w-4 h-4" />}
                                 options={[
                                     { label: 'AI Web Builder', value: 'ai-web' },
                                     { label: 'WordPress Launch', value: 'wordpress' },
@@ -99,6 +104,7 @@ export default function RegistrationModal({ isOpen, onClose, student, onSave, on
                                 ]}
                             />
                             <Select label="Schedule" name="schedule" value={formData.schedule || ''} onChange={handleChange}
+                                icon={<Calendar className="w-4 h-4" />}
                                 options={[
                                     { label: 'Weekday Evenings', value: 'weekday' },
                                     { label: 'Weekends', value: 'weekend' },
@@ -106,12 +112,14 @@ export default function RegistrationModal({ isOpen, onClose, student, onSave, on
                                 ]}
                             />
                             <Select label="Skill Level" name="skillLevel" value={formData.skillLevel || ''} onChange={handleChange}
+                                icon={<Target className="w-4 h-4" />}
                                 options={[
                                     { label: 'Beginner', value: 'beginner' },
                                     { label: 'Intermediate', value: 'intermediate' }
                                 ]}
                             />
                             <Select label="Payment Method" name="paymentMethod" value={formData.paymentMethod || ''} onChange={handleChange}
+                                icon={<CreditCard className="w-4 h-4" />}
                                 options={[
                                     { label: 'Mobile Money', value: 'mobile_money' },
                                     { label: 'Bank Transfer', value: 'bank_transfer' },
@@ -123,7 +131,9 @@ export default function RegistrationModal({ isOpen, onClose, student, onSave, on
 
                     {/* Tech Check */}
                     <div className="space-y-4 pt-4 border-t border-white/5">
-                        <h3 className="text-accent-blue font-semibold text-sm uppercase tracking-wider">Requirements</h3>
+                        <h3 className="text-accent-blue font-semibold text-sm uppercase tracking-wider flex items-center gap-2">
+                            <Wifi className="w-4 h-4" /> Requirements
+                        </h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <Select label="Has Laptop?" name="laptop" value={formData.laptop || ''} onChange={handleChange}
                                 options={[
@@ -140,7 +150,7 @@ export default function RegistrationModal({ isOpen, onClose, student, onSave, on
                             />
                         </div>
                         <div className="space-y-2">
-                            <label className="text-sm text-gray-400">Goals (comma separated)</label>
+                            <label className="text-sm text-gray-400 flex items-center gap-2"><Target className="w-3 h-3" /> Goals (comma separated)</label>
                             <input
                                 name="goal"
                                 value={typeof formData.goal === 'string' ? formData.goal : (formData.goal || []).join(', ')}
@@ -149,7 +159,7 @@ export default function RegistrationModal({ isOpen, onClose, student, onSave, on
                             />
                         </div>
                         <div className="space-y-2">
-                            <label className="text-sm text-gray-400">Project Idea</label>
+                            <label className="text-sm text-gray-400 flex items-center gap-2"><Lightbulb className="w-3 h-3" /> Project Idea</label>
                             <textarea
                                 name="projectIdea"
                                 value={formData.projectIdea || ''}
