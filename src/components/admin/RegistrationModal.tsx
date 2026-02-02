@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react';
-import { X, Save, Trash2 } from 'lucide-react';
+import { X, Save, Trash2, User, Mail, Phone, MapPin, Calendar, Laptop, Wifi, Target, Lightbulb, CreditCard, Layers } from 'lucide-react';
 
 export default function RegistrationModal({ isOpen, onClose, student, onSave, onDelete }: any) {
     const [formData, setFormData] = useState<any>({});
@@ -32,11 +32,12 @@ export default function RegistrationModal({ isOpen, onClose, student, onSave, on
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-            <div className="bg-zinc-900 border border-white/10 rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl flex flex-col">
+            <div className="bg-zinc-900 border border-white/10 rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl flex flex-col custom-scrollbar">
 
                 {/* Header */}
-                <div className="p-6 border-b border-white/10 flex justify-between items-center sticky top-0 bg-zinc-900 z-10">
-                    <h2 className="text-xl font-bold text-white">
+                <div className="p-6 border-b border-white/10 flex justify-between items-center sticky top-0 bg-zinc-900 z-10 backdrop-blur-md bg-opacity-95">
+                    <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                        {student ? <User className="text-primary" /> : <Layers className="text-primary" />}
                         {student ? 'Student Details' : 'New Registration'}
                     </h2>
                     <button onClick={onClose} className="p-2 hover:bg-white/10 rounded-lg transition-colors">
@@ -193,32 +194,45 @@ export default function RegistrationModal({ isOpen, onClose, student, onSave, on
     );
 }
 
-// Helper Components
-function Input({ label, ...props }: any) {
+// Helper Components with Icons
+function Input({ label, icon, ...props }: any) {
     return (
         <div className="space-y-1">
-            <label className="text-xs text-gray-500 font-medium ml-1">{label}</label>
-            <input
-                {...props}
-                className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary transition-colors"
-            />
+            <label className="text-xs text-gray-500 font-medium ml-1 flex items-center gap-1">
+                {icon && <span className="text-gray-400 scale-75">{icon}</span>}
+                {label}
+            </label>
+            <div className="relative">
+                <input
+                    {...props}
+                    className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary transition-colors"
+                />
+            </div>
         </div>
     )
 }
 
-function Select({ label, options, ...props }: any) {
+function Select({ label, options, icon, ...props }: any) {
     return (
         <div className="space-y-1">
-            <label className="text-xs text-gray-500 font-medium ml-1">{label}</label>
-            <select
-                {...props}
-                className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary transition-colors appearance-none"
-            >
-                <option value="">Select...</option>
-                {options.map((opt: any) => (
-                    <option key={opt.value} value={opt.value}>{opt.label}</option>
-                ))}
-            </select>
+            <label className="text-xs text-gray-500 font-medium ml-1 flex items-center gap-1">
+                {icon && <span className="text-gray-400 scale-75">{icon}</span>}
+                {label}
+            </label>
+            <div className="relative">
+                <select
+                    {...props}
+                    className="w-full bg-black/50 border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-primary transition-colors appearance-none"
+                >
+                    <option value="">Select...</option>
+                    {options.map((opt: any) => (
+                        <option key={opt.value} value={opt.value}>{opt.label}</option>
+                    ))}
+                </select>
+                <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-gray-500 text-xs">
+                    ▼
+                </div>
+            </div>
         </div>
     )
 }
